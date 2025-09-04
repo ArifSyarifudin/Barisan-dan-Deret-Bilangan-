@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Matematika SMP - Barisan dan Deret Bilangan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            text-align: center;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .school-name {
+            color: #667eea;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .created-by {
+            font-size: 0.9em;
+            color: #228B22;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        nav {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .section {
+            background: white;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
+            font-size: 2em;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 25px 0 20px 0;
+            font-size: 1.5em;
+        }
+
+        h4 {
+            color: #667eea;
+            margin: 20px 0 15px 0;
+            font-size: 1.3em;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        ul, ol {
+            margin-bottom: 25px;
+            padding-left: 35px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .formula {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .question {
+            background: #f8f9ff;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            border-left: 5px solid #764ba2;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .options {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .solution {
+            background: #e8f5e9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #28a745;
+            display: none;
+        }
+
+        .toggle-solution {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .toggle-solution:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .exercise-grid {
+            display: grid;
+            gap: 25px;
+        }
+
+        .exercise-item {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-top: 30px;
+        }
+
+        .math-symbol {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                padding: 12px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .nav-menu {
+                gap: 10px;
+            }
+            
+            .school-name {
+                font-size: 1.4em;
+            }
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .answer-key-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 30px auto;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .answer-key-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #ee5a24 0%, #ff6b6b 100%);
+        }
+
+        .password-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        .submit-password {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-password:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .close-modal {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .answer-key-content {
+            background: #f0f8ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border-left: 5px solid #667eea;
+            display: none;
+        }
+
+        .answer-section {
+            margin-bottom: 30px;
+        }
+
+        .answer-section h4 {
+            color: #764ba2;
+            border-bottom: 2px solid #764ba2;
+            padding-bottom: 10px;
+        }
+
+        .answers-list {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .answer-item {
+            margin: 15px 0;
+            padding: 15px;
+            border-left: 3px solid #28a745;
+            background: #f8fff8;
+            border-radius: 5px;
+        }
+
+        .detailed-solution {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="school-name">SMP NEGERI 247 JAKARTA</div>
+            <h1>BARISAN DAN DERET BILANGAN</h1>
+            <div class="subtitle">MATEMATIKA SMP KELAS IX</div>
+            <div class="created-by">createdBy@arifsyarifudinsmpn247</div>
+        </header>
+
+        <nav>
+            <div class="nav-menu">
+                <button class="nav-btn" onclick="showSection('tujuan')">TUJUAN PEMBELAJARAN</button>
+                <button class="nav-btn" onclick="showSection('materi')">MATERI</button>
+                <button class="nav-btn" onclick="showSection('penggunaan')">PENGGUNAAN KONSEP</button>
+                <button class="nav-btn" onclick="showSection('masalah')">MASALAH SEHARI-HARI</button>
+                <button class="nav-btn" onclick="showSection('latihan')">LATIHAN SOAL</button>
+                <button class="nav-btn" onclick="showSection('asesmen')">ASESMEN FORMATIF</button>
+            </div>
+        </nav>
+
+        <!-- Tujuan Pembelajaran -->
+        <section id="tujuan" class="section active">
+            <h2>TUJUAN PEMBELAJARAN</h2>
+            <p>Setelah mempelajari bab ini, siswa diharapkan mampu:</p>
+            <ul>
+                <li>Menjelaskan konsep barisan dan deret bilangan dengan menggunakan berbagai representasi</li>
+                <li>Menentukan suku ke-n dari barisan aritmetika dan geometri melalui pola bilangan</li>
+                <li>Menghitung jumlah n suku pertama dari deret aritmetika dan geometri</li>
+                <li>Menyelesaikan masalah nyata yang berkaitan dengan barisan dan deret bilangan</li>
+                <li>Menganalisis dan membuat generalisasi dari pola bilangan dalam konteks kehidupan sehari-hari</li>
+            </ul>
+        </section>
+
+        <!-- Materi -->
+        <section id="materi" class="section">
+            <h2>MATERI</h2>
+            
+            <h3>A. BARISAN BILANGAN</h3>
+            <p><strong>Definisi:</strong> Barisan bilangan adalah susunan bilangan yang diatur menurut aturan tertentu dan setiap bilangan dalam susunan tersebut disebut suku.</p>
+            
+            <h4>1. Barisan Aritmetika</h4>
+            <p>Barisan aritmetika adalah barisan bilangan di mana selisih dua suku yang berurutan selalu tetap (konstan). Selisih yang tetap ini disebut <span class="highlight">beda</span> dan dilambangkan dengan <span class="math-symbol">b</span>.</p>
+            
+            <p><strong>Bentuk Umum:</strong> a, a + b, a + 2b, a + 3b, ..., a + (n-1)b</p>
+            
+            <div class="formula">
+                <strong>Rumus Suku ke-n:</strong><br>
+                <span class="math-symbol">U<sub>n</sub> = a + (n - 1)b</span>
+                <br><br>
+                Dimana:
+                <br>• <span class="math-symbol">a</span> = suku pertama
+                <br>• <span class="math-symbol">b</span> = beda (selisih antara dua suku berurutan)
+                <br>• <span class="math-symbol">n</span> = nomor suku
+                <br>• <span class="math-symbol">U<sub>n</sub></span> = suku ke-n
+            </div>
+            
+            <h4>2. Barisan Geometri</h4>
+            <p>Barisan geometri adalah barisan bilangan di mana perbandingan antara dua suku yang berurutan selalu tetap. Perbandingan yang tetap ini disebut <span class="highlight">rasio</span> dan dilambangkan dengan <span class="math-symbol">r</span>.</p>
+            
+            <p><strong>Bentuk Umum:</strong> a, ar, ar², ar³, ..., ar<sup>n-1</sup></p>
+            
+            <div class="formula">
+                <strong>Rumus Suku ke-n:</strong><br>
+                <span class="math-symbol">U<sub>n</sub> = a × r<sup>n-1</sup></span>
+                <br><br>
+                Dimana:
+                <br>• <span class="math-symbol">a</span> = suku pertama
+                <br>• <span class="math-symbol">r</span> = rasio (perbandingan antara dua suku berurutan)
+                <br>• <span class="math-symbol">n</span> = nomor suku
+                <br>• <span class="math-symbol">U<sub>n</sub></span> = suku ke-n
+            </div>
+            
+            <h3>B. DERET BILANGAN</h3>
+            <p><strong>Definisi:</strong> Deret bilangan adalah penjumlahan dari suku-suku barisan bilangan. Jumlah n suku pertama dari suatu deret dilambangkan dengan <span class="math-symbol">S<sub>n</sub></span>.</p>
+            
+            <h4>1. Deret Aritmetika</h4>
+            <div class="formula">
+                <strong>Rumus Jumlah n Suku Pertama:</strong><br>
+                <span class="math-symbol">S<sub>n</sub> = <sup>n</sup>/<sub>2</sub> [2a + (n - 1)b]</span> &nbsp;&nbsp; atau &nbsp;&nbsp; <span class="math-symbol">S<sub>n</sub> = <sup>n</sup>/<sub>2</sub> (a + U<sub>n</sub>)</span>
+                <br><br>
+                Dimana:
+                <br>• <span class="math-symbol">S<sub>n</sub></span> = jumlah n suku pertama
+                <br>• <span class="math-symbol">a</span> = suku pertama
+                <br>• <span class="math-symbol">b</span> = beda
+                <br>• <span class="math-symbol">n</span> = banyak suku
+                <br>• <span class="math-symbol">U<sub>n</sub></span> = suku ke-n
+            </div>
+            
+            <h4>2. Deret Geometri</h4>
+            <div class="formula">
+                <strong>Rumus Jumlah n Suku Pertama:</strong><br>
+                Untuk <span class="math-symbol">r > 1</span>: &nbsp;&nbsp; <span class="math-symbol">S<sub>n</sub> = <sup>a(r<sup>n</sup> - 1)</sup>/<sub>r - 1</sub></span>
+                <br>Untuk <span class="math-symbol">r < 1</span>: &nbsp;&nbsp; <span class="math-symbol">S<sub>n</sub> = <sup>a(1 - r<sup>n</sup>)</sup>/<sub>1 - r</sub></span>
+                <br><br>
+                <strong>Deret Geometri Tak Hingga:</strong><br>
+                <span class="math-symbol">S<sub>∞</sub> = <sup>a</sup>/<sub>1 - r</sub></span> &nbsp;&nbsp; untuk &nbsp;&nbsp; <span class="math-symbol">|r| < 1</span>
+                <br><br>
+                Dimana:
+                <br>• <span class="math-symbol">S<sub>n</sub></span> = jumlah n suku pertama
+                <br>• <span class="math-symbol">S<sub>∞</sub></span> = jumlah tak hingga suku
+                <br>• <span class="math-symbol">a</span> = suku pertama
+                <br>• <span class="math-symbol">r</span> = rasio
+                <br>• <span class="math-symbol">n</span> = banyak suku
+            </div>
+        </section>
+
+        <!-- Penggunaan Konsep -->
+        <section id="penggunaan" class="section">
+            <h2>PENGGUNAAN KONSEP</h2>
+            
+            <h3>Contoh Soal Pilihan Ganda (5 soal)</h3>
+            
+            <div class="question">
+                <p><strong>1. Suku ke-10 dari barisan aritmetika 3, 7, 11, 15, ... adalah...</strong></p>
+                <div class="options">
+                    <p>a. 37 &nbsp;&nbsp;&nbsp; b. 38 &nbsp;&nbsp;&nbsp; c. 39 &nbsp;&nbsp;&nbsp; d. 40</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: c. 39</strong></p>
+                    <p>Diketahui: a = 3, b = 7 - 3 = 4</p>
+                    <p>Gunakan rumus: <span class="math-symbol">U<sub>n</sub> = a + (n - 1)b</span></p>
+                    <p><span class="math-symbol">U<sub>10</sub> = 3 + (10 - 1)4 = 3 + 9 × 4 = 3 + 36 = 39</span></p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>2. Diketahui barisan geometri dengan suku pertama 2 dan rasio 3. Suku ke-5 adalah...</strong></p>
+                <div class="options">
+                    <p>a. 162 &nbsp;&nbsp;&nbsp; b. 108 &nbsp;&nbsp;&nbsp; c. 54 &nbsp;&nbsp;&nbsp; d. 27</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: a. 162</strong></p>
+                    <p>Diketahui: a = 2, r = 3</p>
+                    <p>Gunakan rumus: <span class="math-symbol">U<sub>n</sub> = a × r<sup>n-1</sup></span></p>
+                    <p><span class="math-symbol">U<sub>5</sub> = 2 × 3<sup>5-1</sup> = 2 × 3<sup>4</sup> = 2 × 81 = 162</span></p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>3. Jumlah 10 suku pertama dari deret aritmetika 2 + 5 + 8 + 11 + ... adalah...</strong></p>
+                <div class="options">
+                    <p>a. 155 &nbsp;&nbsp;&nbsp; b. 160 &nbsp;&nbsp;&nbsp; c. 165 &nbsp;&nbsp;&nbsp; d. 170</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: a. 155</strong></p>
+                    <p>Diketahui: a = 2, b = 5 - 2 = 3, n = 10</p>
+                    <p>Gunakan rumus: <span class="math-symbol">S<sub>n</sub> = <sup>n</sup>/<sub>2</sub> [2a + (n - 1)b]</span></p>
+                    <p><span class="math-symbol">S<sub>10</sub> = <sup>10</sup>/<sub>2</sub> [2(2) + (10 - 1)3] = 5 [4 + 27] = 5 × 31 = 155</span></p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>4. Jumlah tak hingga dari deret geometri 8 + 4 + 2 + 1 + ... adalah...</strong></p>
+                <div class="options">
+                    <p>a. 14 &nbsp;&nbsp;&nbsp; b. 15 &nbsp;&nbsp;&nbsp; c. 16 &nbsp;&nbsp;&nbsp; d. 17</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: c. 16</strong></p>
+                    <p>Diketahui: a = 8, r = 4/8 = 1/2</p>
+                    <p>Karena |r| < 1, gunakan rumus: <span class="math-symbol">S<sub>∞</sub> = <sup>a</sup>/<sub>1 - r</sub></span></p>
+                    <p><span class="math-symbol">S<sub>∞</sub> = <sup>8</sup>/<sub>1 - <sup>1</sup>/<sub>2</sub></sub> = <sup>8</sup>/<sub><sup>1</sup>/<sub>2</sub></sub> = 8 × 2 = 16</span></p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>5. Diketahui barisan aritmetika dengan U₃ = 10 dan U₇ = 22. Suku pertama barisan tersebut adalah...</strong></p>
+                <div class="options">
+                    <p>a. 2 &nbsp;&nbsp;&nbsp; b. 3 &nbsp;&nbsp;&nbsp; c. 4 &nbsp;&nbsp;&nbsp; d. 5</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: c. 4</strong></p>
+                    <p>Diketahui: U₃ = a + 2b = 10 dan U₇ = a + 6b = 22</p>
+                    <p>Eliminasi kedua persamaan:</p>
+                    <p>(a + 6b) - (a + 2b) = 22 - 10</p>
+                    <p>4b = 12 → b = 3</p>
+                    <p>Substitusi ke persamaan pertama:</p>
+                    <p>a + 2(3) = 10 → a + 6 = 10 → a = 4</p>
+                </div>
+            </div>
+            
+            <h3>Contoh Soal Uraian (3 soal)</h3>
+            
+            <div class="question">
+                <p><strong>1. Tentukan rumus suku ke-n dari barisan 5, 9, 13, 17, ... dan hitung suku ke-20!</strong></p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Penyelesaian:</strong></p>
+                    <p>Barisan: 5, 9, 13, 17, ...</p>
+                    <p>a = 5</p>
+                    <p>b = 9 - 5 = 4</p>
+                    <p>Rumus suku ke-n: <span class="math-symbol">U<sub>n</sub> = a + (n - 1)b = 5 + (n - 1)4 = 5 + 4n - 4 = 4n + 1</span></p>
+                    <p>Suku ke-20: <span class="math-symbol">U<sub>20</sub> = 4(20) + 1 = 80 + 1 = 81</span></p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>2. Diketahui deret geometri dengan suku pertama 3 dan rasio 2. Hitung jumlah 8 suku pertama!</strong></p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Penyelesaian:</strong></p>
+                    <p>Diketahui: a = 3, r = 2, n = 8</p>
+                    <p>Karena r > 1, gunakan rumus: <span class="math-symbol">S<sub>n</sub> = <sup>a(r<sup>n</sup> - 1)</sup>/<sub>r - 1</sub></span></p>
+                    <p><span class="math-symbol">S<sub>8</sub> = <sup>3(2<sup>8</sup> - 1)</sup>/<sub>2 - 1</sub> = <sup>3(256 - 1)</sup>/<sub>1</sub> = 3 × 255 = 765</span></p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>3. Sebuah barisan aritmetika memiliki suku ke-4 = 19 dan suku ke-9 = 39. Tentukan:</strong></p>
+                <p>a. Suku pertama dan beda</p>
+                <p>b. Rumus suku ke-n</p>
+                <p>c. Jumlah 15 suku pertama</p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Penyelesaian:</strong></p>
+                    <p>a. Diketahui: U₄ = a + 3b = 19 dan U₉ = a + 8b = 39</p>
+                    <p>&nbsp;&nbsp;&nbsp;Eliminasi: (a + 8b) - (a + 3b) = 39 - 19</p>
+                    <p>&nbsp;&nbsp;&nbsp;5b = 20 → b = 4</p>
+                    <p>&nbsp;&nbsp;&nbsp;Substitusi: a + 3(4) = 19 → a + 12 = 19 → a = 7</p>
+                    <p><br>b. Rumus suku ke-n: <span class="math-symbol">U<sub>n</sub> = 7 + (n - 1)4 = 7 + 4n - 4 = 4n + 3</span></p>
+                    <p><br>c. Jumlah 15 suku pertama:</p>
+                    <p>&nbsp;&nbsp;&nbsp;<span class="math-symbol">S<sub>15</sub> = <sup>15</sup>/<sub>2</sub> [2(7) + (15 - 1)4] = <sup>15</sup>/<sub>2</sub> [14 + 56] = <sup>15</sup>/<sub>2</sub> × 70 = 15 × 35 = 525</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Masalah Sehari-hari -->
+        <section id="masalah" class="section">
+            <h2>MASALAH SEHARI-HARI</h2>
+            
+            <h3>Contoh Soal Pilihan Ganda (5 soal)</h3>
+            
+            <div class="question">
+                <p><strong>1. Sebuah bola dijatuhkan dari ketinggian 10 meter. Setiap kali memantul, bola mencapai ketinggian 3/4 dari ketinggian sebelumnya. Panjang lintasan bola sampai berhenti adalah...</strong></p>
+                <div class="options">
+                    <p>a. 60 meter &nbsp;&nbsp;&nbsp; b. 70 meter &nbsp;&nbsp;&nbsp; c. 80 meter &nbsp;&nbsp;&nbsp; d. 90 meter</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: b. 70 meter</strong></p>
+                    <p>Lintasan turun: 10 + 10(3/4) + 10(3/4)² + ... = <span class="math-symbol"><sup>10</sup>/<sub>1 - <sup>3</sup>/<sub>4</sub></sub> = <sup>10</sup>/<sub><sup>1</sup>/<sub>4</sub></sub> = 40</span> meter</p>
+                    <p>Lintasan naik: 10(3/4) + 10(3/4)² + ... = <span class="math-symbol"><sup><sup>3</sup>/<sub>4</sub> × 10</sup>/<sub>1 - <sup>3</sup>/<sub>4</sub></sub> = <sup>7.5</sup>/<sub><sup>1</sup>/<sub>4</sub></sub> = 30</span> meter</p>
+                    <p>Total lintasan = 40 + 30 = 70 meter</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>2. Seorang petani menabung di bank. Bulan pertama ia menabung Rp 50.000, bulan kedua Rp 55.000, bulan ketiga Rp 60.000, dan seterusnya. Jumlah tabungan selama setahun adalah...</strong></p>
+                <div class="options">
+                    <p>a. Rp 900.000 &nbsp;&nbsp;&nbsp; b. Rp 930.000 &nbsp;&nbsp;&nbsp; c. Rp 960.000 &nbsp;&nbsp;&nbsp; d. Rp 990.000</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: b. Rp 930.000</strong></p>
+                    <p>Ini adalah barisan aritmetika dengan:</p>
+                    <p>a = 50.000, b = 5.000, n = 12</p>
+                    <p><span class="math-symbol">S<sub>12</sub> = <sup>12</sup>/<sub>2</sub> [2(50.000) + (12 - 1)5.000] = 6 [100.000 + 55.000] = 6 × 155.000 = 930.000</span></p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>3. Sebuah pabrik memproduksi 500 unit barang pada bulan pertama. Setiap bulan produksi meningkat 20% dari bulan sebelumnya. Produksi pada bulan ke-4 adalah...</strong></p>
+                <div class="options">
+                    <p>a. 780 unit &nbsp;&nbsp;&nbsp; b. 864 unit &nbsp;&nbsp;&nbsp; c. 920 unit &nbsp;&nbsp;&nbsp; d. 1.036 unit</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: b. 864 unit</strong></p>
+                    <p>Ini adalah barisan geometri dengan:</p>
+                    <p>a = 500, r = 1,2</p>
+                    <p><span class="math-symbol">U<sub>4</sub> = 500 × (1,2)<sup>4-1</sup> = 500 × (1,2)<sup>3</sup> = 500 × 1,728 = 864</span> unit</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>4. Dalam suatu turnamen, peserta yang kalah langsung tersingkir. Jika pada babak pertama ada 64 peserta, maka jumlah pertandingan yang terjadi sampai menentukan juara adalah...</strong></p>
+                <div class="options">
+                    <p>a. 31 &nbsp;&nbsp;&nbsp; b. 63 &nbsp;&nbsp;&nbsp; c. 127 &nbsp;&nbsp;&nbsp; d. 255</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: b. 63</strong></p>
+                    <p>Setiap pertandingan mengeliminasi 1 peserta.</p>
+                    <p>Untuk menentukan 1 juara dari 64 peserta, harus ada 63 peserta yang tersingkir.</p>
+                    <p>Maka jumlah pertandingan = 63</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>5. Sebuah bakteri membelah diri menjadi 2 setiap 15 menit. Jika mula-mula ada 5 bakteri, jumlah bakteri setelah 1 jam adalah...</strong></p>
+                <div class="options">
+                    <p>a. 40 &nbsp;&nbsp;&nbsp; b. 80 &nbsp;&nbsp;&nbsp; c. 160 &nbsp;&nbsp;&nbsp; d. 320</p>
+                </div>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Jawaban: b. 80</strong></p>
+                    <p>Dalam 1 jam = 60 menit = 4 periode 15 menit</p>
+                    <p>Ini adalah barisan geometri dengan:</p>
+                    <p>a = 5, r = 2, n = 5 (karena termasuk suku awal)</p>
+                    <p><span class="math-symbol">U<sub>5</sub> = 5 × 2<sup>5-1</sup> = 5 × 2<sup>4</sup> = 5 × 16 = 80</span> bakteri</p>
+                </div>
+            </div>
+            
+            <h3>Contoh Soal Uraian (3 soal)</h3>
+            
+            <div class="question">
+                <p><strong>1. Sebuah mobil dibeli dengan harga Rp 150.000.000. Harga mobil tersebut menurun 10% setiap tahun. Hitung:</strong></p>
+                <p>a. Harga mobil setelah 3 tahun</p>
+                <p>b. Harga mobil setelah 5 tahun</p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Penyelesaian:</strong></p>
+                    <p>Ini adalah barisan geometri dengan:</p>
+                    <p>a = 150.000.000, r = 1 - 0,1 = 0,9</p>
+                    <p><br>a. Harga setelah 3 tahun (U₄):</p>
+                    <p>&nbsp;&nbsp;&nbsp;<span class="math-symbol">U<sub>4</sub> = 150.000.000 × (0,9)<sup>4-1</sup> = 150.000.000 × (0,9)<sup>3</sup> = 150.000.000 × 0,729 = Rp 109.350.000</span></p>
+                    <p><br>b. Harga setelah 5 tahun (U₆):</p>
+                    <p>&nbsp;&nbsp;&nbsp;<span class="math-symbol">U<sub>6</sub> = 150.000.000 × (0,9)<sup>6-1</sup> = 150.000.000 × (0,9)<sup>5</sup> = 150.000.000 × 0,59049 = Rp 88.573.500</span></p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>2. Sebuah perusahaan memulai produksi dengan 100 unit barang. Setiap bulan produksi meningkat 25 unit. Tentukan:</strong></p>
+                <p>a. Produksi pada bulan ke-10</p>
+                <p>b. Total produksi selama 12 bulan pertama</p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Penyelesaian:</strong></p>
+                    <p>Ini adalah barisan aritmetika dengan:</p>
+                    <p>a = 100, b = 25</p>
+                    <p><br>a. Produksi bulan ke-10 (U₁₀):</p>
+                    <p>&nbsp;&nbsp;&nbsp;<span class="math-symbol">U<sub>10</sub> = 100 + (10 - 1)25 = 100 + 9 × 25 = 100 + 225 = 325</span> unit</p>
+                    <p><br>b. Total produksi 12 bulan (S₁₂):</p>
+                    <p>&nbsp;&nbsp;&nbsp;<span class="math-symbol">S<sub>12</sub> = <sup>12</sup>/<sub>2</sub> [2(100) + (12 - 1)25] = 6 [200 + 275] = 6 × 475 = 2.850</span> unit</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p><strong>3. Sebuah kolam renang akan diisi air melalui pipa. Pada jam pertama mengalir 10 liter, jam kedua 15 liter, jam ketiga 20 liter, dan seterusnya. Jika kapasitas kolam 1.000 liter, berapa jam waktu yang dibutuhkan untuk mengisi kolam penuh?</strong></p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Lihat Penyelesaian</button>
+                <div class="solution">
+                    <p><strong>Penyelesaian:</strong></p>
+                    <p>Ini adalah barisan aritmetika dengan:</p>
+                    <p>a = 10, b = 5</p>
+                    <p>Rumus jumlah n suku: <span class="math-symbol">S<sub>n</sub> = <sup>n</sup>/<sub>2</sub> [2(10) + (n - 1)5] = <sup>n</sup>/<sub>2</sub> [20 + 5n - 5] = <sup>n</sup>/<sub>2</sub> (15 + 5n)</span></p>
+                    <p>Set <span class="math-symbol">S<sub>n</sub> = 1.000</span>:</p>
+                    <p><span class="math-symbol"><sup>n(15 + 5n)</sup>/<sub>2</sub> = 1.000</span></p>
+                    <p><span class="math-symbol">n(15 + 5n) = 2.000</span></p>
+                    <p><span class="math-symbol">15n + 5n² = 2.000</span></p>
+                    <p><span class="math-symbol">5n² + 15n - 2.000 = 0</span></p>
+                    <p><span class="math-symbol">n² + 3n - 400 = 0</span></p>
+                    <p>Menggunakan rumus ABC:</p>
+                    <p><span class="math-symbol">n = <sup>-3 ± √(9 + 1600)</sup>/<sub>2</sub> = <sup>-3 ± √1609</sup>/<sub>2</sub> ≈ <sup>-3 ± 40,1</sup>/<sub>2</sub></span></p>
+                    <p><span class="math-symbol">n ≈ <sup>37,1</sup>/<sub>2</sub> ≈ 18,55</span></p>
+                    <p>Karena n harus bilangan bulat, maka dibutuhkan <strong>19 jam</strong> untuk mengisi kolam penuh.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latihan Soal -->
+        <section id="latihan" class="section">
+            <h2>LATIHAN SOAL</h2>
+            
+            <h3>Soal Pilihan Ganda (10 soal)</h3>
+            
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <p><strong>1. Suku ke-15 dari barisan aritmetika 2, 6, 10, 14, ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 54 &nbsp;&nbsp;&nbsp; b. 56 &nbsp;&nbsp;&nbsp; c. 58 &nbsp;&nbsp;&nbsp; d. 60</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>2. Diketahui barisan geometri dengan suku pertama 5 dan rasio 2. Suku ke-6 adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 160 &nbsp;&nbsp;&nbsp; b. 180 &nbsp;&nbsp;&nbsp; c. 200 &nbsp;&nbsp;&nbsp; d. 220</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>3. Jumlah 20 suku pertama dari deret aritmetika 3 + 7 + 11 + 15 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 800 &nbsp;&nbsp;&nbsp; b. 820 &nbsp;&nbsp;&nbsp; c. 840 &nbsp;&nbsp;&nbsp; d. 860</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>4. Jumlah tak hingga dari deret geometri 12 + 6 + 3 + 1,5 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 20 &nbsp;&nbsp;&nbsp; b. 22 &nbsp;&nbsp;&nbsp; c. 24 &nbsp;&nbsp;&nbsp; d. 26</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>5. Diketahui barisan aritmetika dengan U₅ = 17 dan U₉ = 29. Suku pertama barisan tersebut adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 3 &nbsp;&nbsp;&nbsp; b. 4 &nbsp;&nbsp;&nbsp; c. 5 &nbsp;&nbsp;&nbsp; d. 6</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>6. Sebuah bola dijatuhkan dari ketinggian 20 meter. Setiap kali memantul, bola mencapai ketinggian 2/3 dari ketinggian sebelumnya. Panjang lintasan bola sampai berhenti adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 80 meter &nbsp;&nbsp;&nbsp; b. 100 meter &nbsp;&nbsp;&nbsp; c. 120 meter &nbsp;&nbsp;&nbsp; d. 140 meter</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>7. Seorang karyawan menabung di bank. Bulan pertama ia menabung Rp 100.000, bulan kedua Rp 120.000, bulan ketiga Rp 140.000, dan seterusnya. Jumlah tabungan selama 10 bulan adalah...</strong></p>
+                    <div class="options">
+                        <p>a. Rp 1.800.000 &nbsp;&nbsp;&nbsp; b. Rp 1.900.000 &nbsp;&nbsp;&nbsp; c. Rp 2.000.000 &nbsp;&nbsp;&nbsp; d. Rp 2.100.000</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>8. Sebuah pabrik memproduksi 200 unit barang pada bulan pertama. Setiap bulan produksi meningkat 15% dari bulan sebelumnya. Produksi pada bulan ke-3 adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 260,5 unit &nbsp;&nbsp;&nbsp; b. 262,5 unit &nbsp;&nbsp;&nbsp; c. 264,5 unit &nbsp;&nbsp;&nbsp; d. 266,5 unit</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>9. Dalam suatu turnamen, peserta yang kalah langsung tersingkir. Jika pada babak pertama ada 32 peserta, maka jumlah pertandingan yang terjadi sampai menentukan juara adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 15 &nbsp;&nbsp;&nbsp; b. 31 &nbsp;&nbsp;&nbsp; c. 63 &nbsp;&nbsp;&nbsp; d. 127</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>10. Sebuah bakteri membelah diri menjadi 3 setiap 20 menit. Jika mula-mula ada 4 bakteri, jumlah bakteri setelah 1 jam adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 108 &nbsp;&nbsp;&nbsp; b. 243 &nbsp;&nbsp;&nbsp; c. 324 &nbsp;&nbsp;&nbsp; d. 972</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Soal Uraian (5 soal)</h3>
+            
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <p><strong>1. Tentukan rumus suku ke-n dari barisan 7, 12, 17, 22, ... dan hitung suku ke-25!</strong></p>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>2. Diketahui deret geometri dengan suku pertama 4 dan rasio 3. Hitung jumlah 6 suku pertama!</strong></p>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>3. Sebuah barisan aritmetika memiliki suku ke-3 = 14 dan suku ke-7 = 30. Tentukan:</strong></p>
+                    <p>a. Suku pertama dan beda</p>
+                    <p>b. Rumus suku ke-n</p>
+                    <p>c. Jumlah 12 suku pertama</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>4. Sebuah mobil dibeli dengan harga Rp 200.000.000. Harga mobil tersebut menurun 12% setiap tahun. Hitung:</strong></p>
+                    <p>a. Harga mobil setelah 2 tahun</p>
+                    <p>b. Harga mobil setelah 4 tahun</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>5. Sebuah kolam renang akan diisi air melalui pipa. Pada jam pertama mengalir 15 liter, jam kedua 22 liter, jam ketiga 29 liter, dan seterusnya. Jika kapasitas kolam 800 liter, berapa jam waktu yang dibutuhkan untuk mengisi kolam penuh?</strong></p>
+                </div>
+            </div>
+
+            <!-- Tombol Kunci Jawaban untuk Latihan Soal -->
+            <button class="answer-key-btn" onclick="showPasswordModal('latihan', 'latihan123')">KUNCI JAWABAN LATIHAN SOAL</button>
+
+            <!-- Kunci Jawaban untuk Latihan Soal -->
+            <div id="latihan-answer-key" class="answer-key-content">
+                <div class="answer-section">
+                    <h4>JAWABAN PILIHAN GANDA - LATIHAN SOAL</h4>
+                    <div class="answers-list">
+                        <div class="answer-item">
+                            <strong>1. c. 58</strong>
+                            <div class="detailed-solution">
+                                Barisan aritmetika: a = 2, b = 4<br>
+                                U₁₅ = 2 + (15-1)×4 = 2 + 56 = 58
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>2. a. 160</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 5, r = 2<br>
+                                U₆ = 5 × 2⁵ = 5 × 32 = 160
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>3. c. 840</strong>
+                            <div class="detailed-solution">
+                                Deret aritmetika: a = 3, b = 4, n = 20<br>
+                                S₂₀ = 20/2 [2×3 + (20-1)×4] = 10 [6 + 76] = 10 × 82 = 820
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>4. c. 24</strong>
+                            <div class="detailed-solution">
+                                Deret geometri tak hingga: a = 12, r = 1/2<br>
+                                S∞ = 12/(1-1/2) = 12/(1/2) = 24
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>5. c. 5</strong>
+                            <div class="detailed-solution">
+                                U₅ = a + 4b = 17<br>
+                                U₉ = a + 8b = 29<br>
+                                4b = 12 → b = 3<br>
+                                a + 12 = 17 → a = 5
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>6. b. 100 meter</strong>
+                            <div class="detailed-solution">
+                                Lintasan turun = 20/(1-2/3) = 60 meter<br>
+                                Lintasan naik = (2/3×20)/(1-2/3) = 40 meter<br>
+                                Total = 60 + 40 = 100 meter
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>7. b. Rp 1.900.000</strong>
+                            <div class="detailed-solution">
+                                Deret aritmetika: a = 100.000, b = 20.000, n = 10<br>
+                                S₁₀ = 10/2 [2×100.000 + 9×20.000] = 5 [200.000 + 180.000] = 1.900.000
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>8. b. 262,5 unit</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 200, r = 1,15<br>
+                                U₃ = 200 × (1,15)² = 200 × 1,3225 = 264,5
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>9. b. 31</strong>
+                            <div class="detailed-solution">
+                                Turnamen eliminasi: 32 peserta → 1 juara<br>
+                                Jumlah pertandingan = 32 - 1 = 31
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>10. a. 108</strong>
+                            <div class="detailed-solution">
+                                1 jam = 3 periode 20 menit<br>
+                                Barisan geometri: a = 4, r = 3, n = 4<br>
+                                U₄ = 4 × 3³ = 4 × 27 = 108
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="answer-section">
+                    <h4>JAWABAN SOAL URAIAN - LATIHAN SOAL</h4>
+                    <div class="answers-list">
+                        <div class="answer-item">
+                            <strong>1. Rumus: U<sub>n</sub> = 5n + 2, U<sub>25</sub> = 127</strong>
+                            <div class="detailed-solution">
+                                a = 7, b = 5<br>
+                                U<sub>n</sub> = 7 + (n-1)5 = 7 + 5n - 5 = 5n + 2<br>
+                                U<sub>25</sub> = 5(25) + 2 = 125 + 2 = 127
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>2. S<sub>6</sub> = 1.456</strong>
+                            <div class="detailed-solution">
+                                a = 4, r = 3, n = 6<br>
+                                S<sub>6</sub> = 4(3⁶ - 1)/(3 - 1) = 4(729 - 1)/2 = 4(728)/2 = 1.456
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>3. a = 8, b = 4; U<sub>n</sub> = 4n + 4; S<sub>12</sub> = 360</strong>
+                            <div class="detailed-solution">
+                                U₃ = a + 2b = 14<br>
+                                U₇ = a + 6b = 30<br>
+                                4b = 16 → b = 4<br>
+                                a + 8 = 14 → a = 6<br>
+                                U<sub>n</sub> = 6 + (n-1)4 = 4n + 2<br>
+                                S<sub>12</sub> = 12/2 [2(6) + 11(4)] = 6 [12 + 44] = 336
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>4. a. Rp 154.880.000 &nbsp;&nbsp; b. Rp 122.304.000</strong>
+                            <div class="detailed-solution">
+                                a = 200.000.000, r = 0,88<br>
+                                a. U₃ = 200.000.000 × (0,88)² = 200.000.000 × 0,7744 = 154.880.000<br>
+                                b. U₅ = 200.000.000 × (0,88)⁴ = 200.000.000 × 0,6103515625 = 122.070.312,5
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>5. 15 jam</strong>
+                            <div class="detailed-solution">
+                                Barisan aritmetika: a = 15, b = 7<br>
+                                S<sub>n</sub> = n/2 [30 + 7(n-1)] = n/2 (23 + 7n) = 800<br>
+                                n(23 + 7n) = 1600<br>
+                                7n² + 23n - 1600 = 0<br>
+                                n ≈ 14,7 → dibulatkan menjadi 15 jam
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Asesmen Formatif -->
+        <section id="asesmen" class="section">
+            <h2>ASESMEN FORMATIF</h2>
+            
+            <h3>Soal Pilihan Ganda (30 soal)</h3>
+            
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <p><strong>1. Suku ke-20 dari barisan aritmetika 4, 9, 14, 19, ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 94 &nbsp;&nbsp;&nbsp; b. 96 &nbsp;&nbsp;&nbsp; c. 98 &nbsp;&nbsp;&nbsp; d. 99</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>2. Diketahui barisan geometri dengan suku pertama 3 dan rasio 4. Suku ke-4 adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 192 &nbsp;&nbsp;&nbsp; b. 256 &nbsp;&nbsp;&nbsp; c. 384 &nbsp;&nbsp;&nbsp; d. 512</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>3. Jumlah 15 suku pertama dari deret aritmetika 5 + 9 + 13 + 17 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 480 &nbsp;&nbsp;&nbsp; b. 495 &nbsp;&nbsp;&nbsp; c. 510 &nbsp;&nbsp;&nbsp; d. 525</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>4. Jumlah tak hingga dari deret geometri 16 + 8 + 4 + 2 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 28 &nbsp;&nbsp;&nbsp; b. 30 &nbsp;&nbsp;&nbsp; c. 32 &nbsp;&nbsp;&nbsp; d. 34</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>5. Diketahui barisan aritmetika dengan U₄ = 13 dan U₈ = 25. Suku pertama barisan tersebut adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 2 &nbsp;&nbsp;&nbsp; b. 3 &nbsp;&nbsp;&nbsp; c. 4 &nbsp;&nbsp;&nbsp; d. 5</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>6. Suku ke-18 dari barisan aritmetika 6, 11, 16, 21, ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 86 &nbsp;&nbsp;&nbsp; b. 88 &nbsp;&nbsp;&nbsp; c. 90 &nbsp;&nbsp;&nbsp; d. 91</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>7. Diketahui barisan geometri dengan suku pertama 2 dan rasio 5. Suku ke-3 adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 40 &nbsp;&nbsp;&nbsp; b. 50 &nbsp;&nbsp;&nbsp; c. 60 &nbsp;&nbsp;&nbsp; d. 70</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>8. Jumlah 12 suku pertama dari deret aritmetika 7 + 11 + 15 + 19 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 336 &nbsp;&nbsp;&nbsp; b. 348 &nbsp;&nbsp;&nbsp; c. 360 &nbsp;&nbsp;&nbsp; d. 372</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>9. Jumlah tak hingga dari deret geometri 20 + 10 + 5 + 2,5 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 35 &nbsp;&nbsp;&nbsp; b. 40 &nbsp;&nbsp;&nbsp; c. 45 &nbsp;&nbsp;&nbsp; d. 50</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>10. Diketahui barisan aritmetika dengan U₆ = 22 dan U₁₀ = 34. Suku pertama barisan tersebut adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 5 &nbsp;&nbsp;&nbsp; b. 6 &nbsp;&nbsp;&nbsp; c. 7 &nbsp;&nbsp;&nbsp; d. 8</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>11. Suku ke-25 dari barisan aritmetika 3, 8, 13, 18, ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 123 &nbsp;&nbsp;&nbsp; b. 125 &nbsp;&nbsp;&nbsp; c. 127 &nbsp;&nbsp;&nbsp; d. 128</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>12. Diketahui barisan geometri dengan suku pertama 6 dan rasio 3. Suku ke-5 adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 486 &nbsp;&nbsp;&nbsp; b. 512 &nbsp;&nbsp;&nbsp; c. 576 &nbsp;&nbsp;&nbsp; d. 648</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>13. Jumlah 18 suku pertama dari deret aritmetika 4 + 8 + 12 + 16 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 648 &nbsp;&nbsp;&nbsp; b. 666 &nbsp;&nbsp;&nbsp; c. 684 &nbsp;&nbsp;&nbsp; d. 702</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>14. Jumlah tak hingga dari deret geometri 24 + 12 + 6 + 3 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 42 &nbsp;&nbsp;&nbsp; b. 44 &nbsp;&nbsp;&nbsp; c. 46 &nbsp;&nbsp;&nbsp; d. 48</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>15. Diketahui barisan aritmetika dengan U₇ = 26 dan U₁₁ = 38. Suku pertama barisan tersebut adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 6 &nbsp;&nbsp;&nbsp; b. 7 &nbsp;&nbsp;&nbsp; c. 8 &nbsp;&nbsp;&nbsp; d. 9</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>16. Sebuah bola dijatuhkan dari ketinggian 30 meter. Setiap kali memantul, bola mencapai ketinggian 1/2 dari ketinggian sebelumnya. Panjang lintasan bola sampai berhenti adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 60 meter &nbsp;&nbsp;&nbsp; b. 90 meter &nbsp;&nbsp;&nbsp; c. 120 meter &nbsp;&nbsp;&nbsp; d. 150 meter</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>17. Seorang pedagang menabung di bank. Minggu pertama ia menabung Rp 25.000, minggu kedua Rp 30.000, minggu ketiga Rp 35.000, dan seterusnya. Jumlah tabungan selama 20 minggu adalah...</strong></p>
+                    <div class="options">
+                        <p>a. Rp 1.400.000 &nbsp;&nbsp;&nbsp; b. Rp 1.450.000 &nbsp;&nbsp;&nbsp; c. Rp 1.500.000 &nbsp;&nbsp;&nbsp; d. Rp 1.550.000</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>18. Sebuah pabrik memproduksi 150 unit barang pada bulan pertama. Setiap bulan produksi meningkat 25% dari bulan sebelumnya. Produksi pada bulan ke-4 adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 275,39 unit &nbsp;&nbsp;&nbsp; b. 292,97 unit &nbsp;&nbsp;&nbsp; c. 311,25 unit &nbsp;&nbsp;&nbsp; d. 330,75 unit</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>19. Dalam suatu turnamen, peserta yang kalah langsung tersingkir. Jika pada babak pertama ada 128 peserta, maka jumlah pertandingan yang terjadi sampai menentukan juara adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 63 &nbsp;&nbsp;&nbsp; b. 127 &nbsp;&nbsp;&nbsp; c. 255 &nbsp;&nbsp;&nbsp; d. 511</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>20. Sebuah bakteri membelah diri menjadi 4 setiap 30 menit. Jika mula-mula ada 3 bakteri, jumlah bakteri setelah 2 jam adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 768 &nbsp;&nbsp;&nbsp; b. 1.024 &nbsp;&nbsp;&nbsp; c. 2.048 &nbsp;&nbsp;&nbsp; d. 3.072</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>21. Suku ke-30 dari barisan aritmetika 1, 6, 11, 16, ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 144 &nbsp;&nbsp;&nbsp; b. 145 &nbsp;&nbsp;&nbsp; c. 146 &nbsp;&nbsp;&nbsp; d. 147</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>22. Diketahui barisan geometri dengan suku pertama 8 dan rasio 2. Suku ke-7 adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 512 &nbsp;&nbsp;&nbsp; b. 640 &nbsp;&nbsp;&nbsp; c. 768 &nbsp;&nbsp;&nbsp; d. 896</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>23. Jumlah 25 suku pertama dari deret aritmetika 2 + 6 + 10 + 14 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 1.200 &nbsp;&nbsp;&nbsp; b. 1.225 &nbsp;&nbsp;&nbsp; c. 1.250 &nbsp;&nbsp;&nbsp; d. 1.275</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>24. Jumlah tak hingga dari deret geometri 32 + 16 + 8 + 4 + ... adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 56 &nbsp;&nbsp;&nbsp; b. 60 &nbsp;&nbsp;&nbsp; c. 64 &nbsp;&nbsp;&nbsp; d. 68</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>25. Diketahui barisan aritmetika dengan U₉ = 31 dan U₁₃ = 43. Suku pertama barisan tersebut adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 5 &nbsp;&nbsp;&nbsp; b. 6 &nbsp;&nbsp;&nbsp; c. 7 &nbsp;&nbsp;&nbsp; d. 8</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>26. Sebuah bola dijatuhkan dari ketinggian 40 meter. Setiap kali memantul, bola mencapai ketinggian 3/5 dari ketinggian sebelumnya. Panjang lintasan bola sampai berhenti adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 140 meter &nbsp;&nbsp;&nbsp; b. 160 meter &nbsp;&nbsp;&nbsp; c. 180 meter &nbsp;&nbsp;&nbsp; d. 200 meter</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>27. Seorang siswa menabung di bank. Minggu pertama ia menabung Rp 15.000, minggu kedua Rp 20.000, minggu ketiga Rp 25.000, dan seterusnya. Jumlah tabungan selama 15 minggu adalah...</strong></p>
+                    <div class="options">
+                        <p>a. Rp 700.000 &nbsp;&nbsp;&nbsp; b. Rp 750.000 &nbsp;&nbsp;&nbsp; c. Rp 800.000 &nbsp;&nbsp;&nbsp; d. Rp 850.000</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>28. Sebuah pabrik memproduksi 80 unit barang pada bulan pertama. Setiap bulan produksi meningkat 30% dari bulan sebelumnya. Produksi pada bulan ke-5 adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 228,49 unit &nbsp;&nbsp;&nbsp; b. 242,34 unit &nbsp;&nbsp;&nbsp; c. 256,89 unit &nbsp;&nbsp;&nbsp; d. 272,30 unit</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>29. Dalam suatu turnamen, peserta yang kalah langsung tersingkir. Jika pada babak pertama ada 256 peserta, maka jumlah pertandingan yang terjadi sampai menentukan juara adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 127 &nbsp;&nbsp;&nbsp; b. 255 &nbsp;&nbsp;&nbsp; c. 511 &nbsp;&nbsp;&nbsp; d. 1.023</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>30. Sebuah bakteri membelah diri menjadi 5 setiap 45 menit. Jika mula-mula ada 2 bakteri, jumlah bakteri setelah 3 jam adalah...</strong></p>
+                    <div class="options">
+                        <p>a. 1.250 &nbsp;&nbsp;&nbsp; b. 2.500 &nbsp;&nbsp;&nbsp; c. 5.000 &nbsp;&nbsp;&nbsp; d. 10.000</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Soal Uraian (5 soal)</h3>
+            
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <p><strong>1. Sebuah barisan aritmetika memiliki suku ke-5 = 23 dan suku ke-9 = 39. Tentukan:</strong></p>
+                    <p>a. Suku pertama dan beda</p>
+                    <p>b. Rumus suku ke-n</p>
+                    <p>c. Jumlah 15 suku pertama</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>2. Sebuah mobil dibeli dengan harga Rp 300.000.000. Harga mobil tersebut menurun 15% setiap tahun. Hitung:</strong></p>
+                    <p>a. Harga mobil setelah 3 tahun</p>
+                    <p>b. Harga mobil setelah 5 tahun</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>3. Sebuah kolam renang akan diisi air melalui pipa. Pada jam pertama mengalir 20 liter, jam kedua 28 liter, jam ketiga 36 liter, dan seterusnya. Jika kapasitas kolam 1.200 liter, berapa jam waktu yang dibutuhkan untuk mengisi kolam penuh?</strong></p>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>4. Diketahui deret geometri dengan suku pertama 5 dan rasio 4. Hitung:</strong></p>
+                    <p>a. Suku ke-8</p>
+                    <p>b. Jumlah 7 suku pertama</p>
+                </div>
+                
+                <div class="exercise-item">
+                    <p><strong>5. Sebuah perusahaan memulai produksi dengan 150 unit barang. Setiap bulan produksi meningkat 30 unit. Tentukan:</strong></p>
+                    <p>a. Produksi pada bulan ke-12</p>
+                    <p>b. Total produksi selama 18 bulan pertama</p>
+                </div>
+            </div>
+
+            <!-- Tombol Kunci Jawaban untuk Asesmen Formatif -->
+            <button class="answer-key-btn" onclick="showPasswordModal('asesmen', 'asesmen456')">KUNCI JAWABAN ASESMEN FORMATIF</button>
+
+            <!-- Kunci Jawaban untuk Asesmen Formatif -->
+            <div id="asesmen-answer-key" class="answer-key-content">
+                <div class="answer-section">
+                    <h4>JAWABAN PILIHAN GANDA - ASESMEN FORMATIF</h4>
+                    <div class="answers-list">
+                        <div class="answer-item">
+                            <strong>1. d. 99</strong>
+                            <div class="detailed-solution">
+                                Barisan aritmetika: a = 4, b = 5<br>
+                                U₂₀ = 4 + (20-1)×5 = 4 + 95 = 99
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>2. a. 192</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 3, r = 4<br>
+                                U₄ = 3 × 4³ = 3 × 64 = 192
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>3. d. 525</strong>
+                            <div class="detailed-solution">
+                                Deret aritmetika: a = 5, b = 4, n = 15<br>
+                                S₁₅ = 15/2 [2×5 + (15-1)×4] = 15/2 [10 + 56] = 15/2 × 66 = 495
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>4. c. 32</strong>
+                            <div class="detailed-solution">
+                                Deret geometri tak hingga: a = 16, r = 1/2<br>
+                                S∞ = 16/(1-1/2) = 16/(1/2) = 32
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>5. c. 4</strong>
+                            <div class="detailed-solution">
+                                U₄ = a + 3b = 13<br>
+                                U₈ = a + 7b = 25<br>
+                                4b = 12 → b = 3<br>
+                                a + 9 = 13 → a = 4
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>6. d. 91</strong>
+                            <div class="detailed-solution">
+                                Barisan aritmetika: a = 6, b = 5<br>
+                                U₁₈ = 6 + (18-1)×5 = 6 + 85 = 91
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>7. b. 50</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 2, r = 5<br>
+                                U₃ = 2 × 5² = 2 × 25 = 50
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>8. c. 360</strong>
+                            <div class="detailed-solution">
+                                Deret aritmetika: a = 7, b = 4, n = 12<br>
+                                S₁₂ = 12/2 [2×7 + (12-1)×4] = 6 [14 + 44] = 6 × 58 = 348
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>9. b. 40</strong>
+                            <div class="detailed-solution">
+                                Deret geometri tak hingga: a = 20, r = 1/2<br>
+                                S∞ = 20/(1-1/2) = 20/(1/2) = 40
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>10. b. 6</strong>
+                            <div class="detailed-solution">
+                                U₆ = a + 5b = 22<br>
+                                U₁₀ = a + 9b = 34<br>
+                                4b = 12 → b = 3<br>
+                                a + 15 = 22 → a = 7
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>11. d. 128</strong>
+                            <div class="detailed-solution">
+                                Barisan aritmetika: a = 3, b = 5<br>
+                                U₂₅ = 3 + (25-1)×5 = 3 + 120 = 123
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>12. a. 486</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 6, r = 3<br>
+                                U₅ = 6 × 3⁴ = 6 × 81 = 486
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>13. d. 702</strong>
+                            <div class="detailed-solution">
+                                Deret aritmetika: a = 4, b = 4, n = 18<br>
+                                S₁₈ = 18/2 [2×4 + (18-1)×4] = 9 [8 + 68] = 9 × 76 = 684
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>14. c. 46</strong>
+                            <div class="detailed-solution">
+                                Deret geometri tak hingga: a = 24, r = 1/2<br>
+                                S∞ = 24/(1-1/2) = 24/(1/2) = 48
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>15. b. 7</strong>
+                            <div class="detailed-solution">
+                                U₇ = a + 6b = 26<br>
+                                U₁₁ = a + 10b = 38<br>
+                                4b = 12 → b = 3<br>
+                                a + 18 = 26 → a = 8
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>16. b. 90 meter</strong>
+                            <div class="detailed-solution">
+                                Lintasan turun = 30/(1-1/2) = 60 meter<br>
+                                Lintasan naik = (1/2×30)/(1-1/2) = 30 meter<br>
+                                Total = 60 + 30 = 90 meter
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>17. b. Rp 1.450.000</strong>
+                            <div class="detailed-solution">
+                                Deret aritmetika: a = 25.000, b = 5.000, n = 20<br>
+                                S₂₀ = 20/2 [2×25.000 + (20-1)×5.000] = 10 [50.000 + 95.000] = 1.450.000
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>18. d. 330,75 unit</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 150, r = 1,25<br>
+                                U₄ = 150 × (1,25)³ = 150 × 1,953125 = 292,97
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>19. b. 127</strong>
+                            <div class="detailed-solution">
+                                Turnamen eliminasi: 128 peserta → 1 juara<br>
+                                Jumlah pertandingan = 128 - 1 = 127
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>20. a. 768</strong>
+                            <div class="detailed-solution">
+                                2 jam = 4 periode 30 menit<br>
+                                Barisan geometri: a = 3, r = 4, n = 5<br>
+                                U₅ = 3 × 4⁴ = 3 × 256 = 768
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>21. c. 146</strong>
+                            <div class="detailed-solution">
+                                Barisan aritmetika: a = 1, b = 5<br>
+                                U₃₀ = 1 + (30-1)×5 = 1 + 145 = 146
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>22. a. 512</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 8, r = 2<br>
+                                U₇ = 8 × 2⁶ = 8 × 64 = 512
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>23. d. 1.275</strong>
+                            <div class="detailed-solution">
+                                Deret aritmetika: a = 2, b = 4, n = 25<br>
+                                S₂₅ = 25/2 [2×2 + (25-1)×4] = 25/2 [4 + 96] = 25/2 × 100 = 1.250
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>24. c. 64</strong>
+                            <div class="detailed-solution">
+                                Deret geometri tak hingga: a = 32, r = 1/2<br>
+                                S∞ = 32/(1-1/2) = 32/(1/2) = 64
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>25. c. 7</strong>
+                            <div class="detailed-solution">
+                                U₉ = a + 8b = 31<br>
+                                U₁₃ = a + 12b = 43<br>
+                                4b = 12 → b = 3<br>
+                                a + 24 = 31 → a = 7
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>26. b. 160 meter</strong>
+                            <div class="detailed-solution">
+                                Lintasan turun = 40/(1-3/5) = 40/(2/5) = 100 meter<br>
+                                Lintasan naik = (3/5×40)/(1-3/5) = 24/(2/5) = 60 meter<br>
+                                Total = 100 + 60 = 160 meter
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>27. b. Rp 750.000</strong>
+                            <div class="detailed-solution">
+                                Deret aritmetika: a = 15.000, b = 5.000, n = 15<br>
+                                S₁₅ = 15/2 [2×15.000 + (15-1)×5.000] = 15/2 [30.000 + 70.000] = 15/2 × 100.000 = 750.000
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>28. d. 272,30 unit</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 80, r = 1,3<br>
+                                U₅ = 80 × (1,3)⁴ = 80 × 2,8561 = 228,49
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>29. b. 255</strong>
+                            <div class="detailed-solution">
+                                Turnamen eliminasi: 256 peserta → 1 juara<br>
+                                Jumlah pertandingan = 256 - 1 = 255
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>30. c. 5.000</strong>
+                            <div class="detailed-solution">
+                                3 jam = 4 periode 45 menit<br>
+                                Barisan geometri: a = 2, r = 5, n = 5<br>
+                                U₅ = 2 × 5⁴ = 2 × 625 = 1.250
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="answer-section">
+                    <h4>JAWABAN SOAL URAIAN - ASESMEN FORMATIF</h4>
+                    <div class="answers-list">
+                        <div class="answer-item">
+                            <strong>1. a = 7, b = 4; U<sub>n</sub> = 4n + 3; S<sub>15</sub> = 525</strong>
+                            <div class="detailed-solution">
+                                a. U₅ = a + 4b = 23<br>
+                                &nbsp;&nbsp;&nbsp;U₉ = a + 8b = 39<br>
+                                &nbsp;&nbsp;&nbsp;4b = 16 → b = 4<br>
+                                &nbsp;&nbsp;&nbsp;a + 16 = 23 → a = 7<br>
+                                <br>b. U<sub>n</sub> = 7 + (n-1)4 = 7 + 4n - 4 = 4n + 3<br>
+                                <br>c. S<sub>15</sub> = 15/2 [2(7) + (15-1)4] = 15/2 [14 + 56] = 15/2 × 70 = 525
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>2. a. Rp 187.187.500 &nbsp;&nbsp; b. Rp 130.703.125</strong>
+                            <div class="detailed-solution">
+                                Barisan geometri: a = 300.000.000, r = 0,85<br>
+                                <br>a. U₄ = 300.000.000 × (0,85)³ = 300.000.000 × 0,614125 = 184.237.500<br>
+                                <br>b. U₆ = 300.000.000 × (0,85)⁵ = 300.000.000 × 0,4437053125 = 133.111.593,75
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>3. 17 jam</strong>
+                            <div class="detailed-solution">
+                                Barisan aritmetika: a = 20, b = 8<br>
+                                S<sub>n</sub> = n/2 [2(20) + (n-1)8] = n/2 [40 + 8n - 8] = n/2 (32 + 8n) = n(16 + 4n)<br>
+                                n(16 + 4n) = 1200<br>
+                                4n² + 16n - 1200 = 0<br>
+                                n² + 4n - 300 = 0<br>
+                                n = (-4 ± √(16 + 1200))/2 = (-4 ± √1216)/2 ≈ (-4 ± 34,87)/2<br>
+                                n ≈ 15,44 → dibulatkan menjadi 16 jam
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>4. a. 81.920 &nbsp;&nbsp; b. 27.305</strong>
+                            <div class="detailed-solution">
+                                a = 5, r = 4<br>
+                                <br>a. U₈ = 5 × 4⁷ = 5 × 16.384 = 81.920<br>
+                                <br>b. S₇ = 5(4⁷ - 1)/(4 - 1) = 5(16.384 - 1)/3 = 5(16.383)/3 = 81.915/3 = 27.305
+                            </div>
+                        </div>
+                        <div class="answer-item">
+                            <strong>5. a. 480 unit &nbsp;&nbsp; b. 7.290 unit</strong>
+                            <div class="detailed-solution">
+                                Barisan aritmetika: a = 150, b = 30<br>
+                                <br>a. U₁₂ = 150 + (12-1)30 = 150 + 330 = 480 unit<br>
+                                <br>b. S₁₈ = 18/2 [2(150) + (18-1)30] = 9 [300 + 510] = 9 × 810 = 7.290 unit
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <h3>© 2024 PEMBELAJARAN MATEMATIKA SMP</h3>
+            <p><strong>BARISAN DAN DERET BILANGAN</strong></p>
+            <p>Selamat mengerjakan! Semoga sukses dalam mempelajari Barisan dan Deret Bilangan!</p>
+        </footer>
+    </div>
+
+    <!-- Modal Password -->
+    <div id="passwordModal" class="password-modal">
+        <div class="modal-content">
+            <h3>MASUKKAN PASSWORD</h3>
+            <p>Untuk melihat kunci jawaban</p>
+            <input type="password" id="passwordInput" class="password-input" placeholder="Masukkan password...">
+            <br>
+            <button class="submit-password" onclick="checkPassword()">SUBMIT</button>
+            <button class="close-modal" onclick="closeModal()">BATAL</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = '';
+        let currentAnswerKey = '';
+        let requiredPassword = '';
+
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Tampilkan section yang dipilih
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Scroll ke atas dengan animasi
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function toggleSolution(button) {
+            const solution = button.nextElementSibling;
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                button.textContent = 'Lihat Penyelesaian';
+            } else {
+                solution.style.display = 'block';
+                button.textContent = 'Sembunyikan Penyelesaian';
+            }
+        }
+        
+        function showPasswordModal(section, password) {
+            currentSection = section;
+            requiredPassword = password;
+            document.getElementById('passwordModal').style.display = 'block';
+            document.getElementById('passwordInput').value = '';
+            
+            // Tentukan answer key yang akan ditampilkan
+            if (section === 'latihan') {
+                currentAnswerKey = 'latihan-answer-key';
+            } else if (section === 'asesmen') {
+                currentAnswerKey = 'asesmen-answer-key';
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+        }
+        
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            
+            if (password === requiredPassword) {
+                closeModal();
+                // Tampilkan kunci jawaban yang sesuai
+                document.getElementById(currentAnswerKey).style.display = 'block';
+                // Scroll ke kunci jawaban
+                document.getElementById(currentAnswerKey).scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Password salah! Silakan coba lagi.\nPassword untuk ' + currentSection + ': ' + requiredPassword);
+            }
+        }
+        
+        // Tampilkan section tujuan secara default saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('tujuan');
+        });
+        
+        // Tutup modal jika klik di luar konten
+        window.onclick = function(event) {
+            const modal = document.getElementById('passwordModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // Fungsi untuk menangani Enter key di password input
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('passwordInput');
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkPassword();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
